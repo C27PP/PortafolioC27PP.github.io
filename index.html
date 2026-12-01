@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi portafolio 267652 - Wii Menu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <header class="wii-header">
+        <h1>Portafolio Id_267652</h1>
+    </header>
+
+    <main class="wii-screen">
+        <section id="channelsGrid" class="channels-grid" aria-label="Canales de proyectos">
+        <!-- proyectos y canales vacios -->
+        </section>
+    </main>
+
+    <!-- El canal del proyecto -->
+    <dialog id="channelModal" class="wii-modal">
+        <div class="modal-banner">
+        <img id="modalImage" src="" alt="Vista previa del proyecto">
+        <div id="modalFallbackBanner" class="modal-fallback">
+            <span id="modalBannerTitle">Proyecto</span>
+        </div>
+        </div>
+
+        <div class="modal-body">
+        <h2 id="modalTitle">Titulo del Proyecto</h2>
+        <p id="modalDesc">Descripcion del proyecto...</p>
+        <div id="modalTechs" class="modal-techs"></div>
+        </div>
+
+        <footer class="modal-footer">
+        <button type="button" id="closeModalBtn" class="wii-pill-btn">Menu de Wii</button>
+        <a id="modalRepoBtn" href="#" target="_blank" rel="noopener noreferrer" class="wii-pill-btn primary">Comenzar (Repositorio)</a>
+        </footer>
+    </dialog>
+
+    <footer class="wii-footer">
+        <div class="footer-curve">
+        <button type="button" class="wii-circle-btn" aria-label="Botón Wii decorativo" tabindex="-1">
+            <span>Wii</span>
+        </button>
+
+        <div class="wii-clock">
+            <time id="clockTime" class="time">12:00 PM</time>
+            <span id="clockDate" class="date">Lun 30/11</span>
+        </div>
+
+        <button type="button" class="wii-circle-btn" aria-label="Boton Mensaje decorativo" tabindex="-1">
+            <svg width="20" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="1" width="22" height="16" rx="2"/>
+            <path d="M1 3L12 10L23 3"/>
+            </svg>
+        </button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
