@@ -1,5 +1,16 @@
-const API_BASE = "https://portfolio-api-three-black.vercel.app/api/v1";
+const API_URL = "https://vercel.app";
 const TOTAL_CHANNELS = 12; // 4 columnas y 3 filas
+
+// -- Mi Perfil en el canal 1 --
+const ABOUT_CHANNEL = {
+  isProfile: true,
+  title: "Sobre Mi",
+  description:
+    "Desarrollador de software con experiencia creando mini proyectos y colaborando en equipos de desarrollo. Apasionado por construir soluciones del lado del software.",
+  technologies: ["Java", "Python", "HTML", "CSS", "JavaScript", "SQL Server", "GitHub"],
+  repository: "https://github.com/C27PP",
+  images: []
+};
 
 // -- 1. Sonidos estilo Wii de Web Audio API --
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -72,10 +83,12 @@ async function loadPortfolio(itsonId) {
     if (!res.ok) throw new Error("No se pudieron cargar los proyectos");
 
     const projects = await res.json();
-    renderChannels(projects);
+    // ABOUT_CHANNEL en el primer canal
+    renderChannels([ABOUT_CHANNEL, ...projects]);
   } catch (error) {
     console.error(error);
-    renderChannels([]);
+    // Si falla la API solo muestra mi perfil
+    renderChannels([ABOUT_CHANNEL]);
   }
 }
 
@@ -94,15 +107,18 @@ function renderChannels(projects) {
       ? `<img src="${firstImage}" alt="" class="channel-thumb" onerror="this.style.display='none'">`
       : "";
 
+    // icono para el primer canal y numero para los proyectos
+    const iconLabel = project.isProfile ? "👤" : index;
+
     channel.innerHTML = `
       ${thumbHTML}
       <div class="channel-content">
-        <div class="channel-icon">${index + 1}</div>
+        <div class="channel-icon">${iconLabel}</div>
         <span class="channel-title">${project.title}</span>
       </div>
     `;
 
-    // Sonido al pasar el mouse y al hacer clic para ver detalles 
+    // Sonido al pasar el mouse y al hacer clic para ver detalles
     channel.addEventListener("mouseenter", () => playWiiSound("hover"));
     channel.addEventListener("click", () => {
       playWiiSound("click");
@@ -112,7 +128,7 @@ function renderChannels(projects) {
     grid.appendChild(channel);
   });
 
-  // Rellenar los espacios sobrantes hasta llegar a 12 canales vacios
+  // Rellenar canales vacios hasta llegar a 12
   const emptySlots = Math.max(0, TOTAL_CHANNELS - projects.length);
   for (let i = 0; i < emptySlots; i++) {
     const emptyChannel = document.createElement("div");
@@ -132,7 +148,7 @@ function openProjectModal(project) {
 
   document.getElementById("modalTitle").textContent = project.title;
   document.getElementById("modalDesc").textContent = project.description;
-  modalBannerTitle.textContent = project.title;
+  modalBannerTitle.textContent = project.isProfile ? "Trayectoria y Herramientas" : item.title;
 
   // Configurar imagen o banner alternativo
   const firstImage = Array.isArray(project.images) && project.images[0] ? project.images[0] : "";
@@ -149,7 +165,7 @@ function openProjectModal(project) {
     modalFallback.style.display = "flex";
   }
 
-  // Renderizar etiquetas de tecnologias
+  // Etiquetas de tecnologias
   modalTechs.innerHTML = "";
   if (Array.isArray(project.technologies)) {
     project.technologies.forEach((tech) => {
@@ -163,6 +179,7 @@ function openProjectModal(project) {
   // Mostrar boton de repositorio solo si el proyecto tiene enlace
   if (project.repository) {
     repoBtn.href = project.repository;
+    repoBtn.textContent = project.isProfile ? "Ver GitHub" : "Comenzar (Repositorio)";
     repoBtn.style.display = "inline-block";
   } else {
     repoBtn.style.display = "none";
