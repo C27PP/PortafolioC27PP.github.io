@@ -1,4 +1,4 @@
-const API_URL = "https://vercel.app";
+const API_URL = "https://portfolio-api-three-black.vercel.app/api/v1";
 const TOTAL_CHANNELS = 12; // 4 columnas y 3 filas
 
 // -- Mi Perfil en el canal 1 --
