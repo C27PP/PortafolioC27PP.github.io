@@ -148,7 +148,7 @@ function openProjectModal(project) {
 
   document.getElementById("modalTitle").textContent = project.title;
   document.getElementById("modalDesc").textContent = project.description;
-  modalBannerTitle.textContent = project.isProfile ? "Trayectoria y Herramientas" : item.title;
+  modalBannerTitle.textContent = project.isProfile ? "Trayectoria y Herramientas" : project.title;
 
   // Configurar imagen o banner alternativo
   const firstImage = Array.isArray(project.images) && project.images[0] ? project.images[0] : "";
